@@ -1,5 +1,5 @@
 
-// This file is complete, and should not be modified!
+
 
 #include <iostream>
 
@@ -21,6 +21,7 @@ int main()
 		{
 			pGame->TakeTurn();
 			pGame->Display();
+			
 		}
 
 		delete pGame;
@@ -31,9 +32,13 @@ int main()
 
 bool PlayAgain()
 {
+
 	while (true)
 	{
+
 		char input = ' ';
+		
+		
 		std::cout << "Play again? (y/n): ";
 		std::cin >> input;
 

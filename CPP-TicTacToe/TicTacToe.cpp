@@ -28,7 +28,7 @@ void TicTacToe::Display() const {
 	cout << "---|---|---\n";
 	cout << " " << m_board[6] << " | " << m_board[7] << " | " << m_board[8] << "\n\n";
 
-	char mark = (m_currentPlayer == 0) ? 'X' : 'O';
+	char mark = (m_currentPlayer ) ? 'X' : 'O';
 	cout << "Player " << (m_currentPlayer + 1) << " (" << mark << "), it's your turn.\n";
 }
 
@@ -38,7 +38,7 @@ void TicTacToe::Display() const {
 void TicTacToe::TakeTurn(){
 	int choice;
 	bool validMove = false;
-	char turn = (m_currentPlayer == 0) ? 'X' : 'O';
+	char turn = (m_currentPlayer == 0) ? 'X':'O';
 
 	while (!validMove){
 
@@ -50,22 +50,36 @@ void TicTacToe::TakeTurn(){
 		{
 			m_board[index] = turn;
 			validMove = true;
+			
 		}
 		else
 		{
 			cout << "Invalid move. Try again." << endl;
 		}
+
+		m_currentPlayer = 1 - m_currentPlayer; // Switch player
 	}
+	
+	
 }
+
+
+
+
+
 bool TicTacToe::CheckWin() const {
-	int wins [8][3] = {
+	int wins[8][3] = {
 		{0, 1, 2}, {3, 4, 5}, {6, 7, 8}, // Rows
 		{0, 3, 6}, {1, 4, 7}, {2, 5, 8}, // Columns
 		{0, 4, 8}, {2, 4, 6}             // Diagonals
+		
 	};
 	for (int i = 0; i < 8; i++) {
 		if (m_board[wins[i][0]] == m_board[wins[i][1]] &&
-			m_board[wins[i][1]] == m_board[wins[i][2]]) {
+			m_board[wins[i][1]] == m_board[wins[i][2]]) 
+			
+		{
+			cout << "Player " << (m_currentPlayer + 1) << " wins!" << endl;
 			return true;
 		}
 	}
